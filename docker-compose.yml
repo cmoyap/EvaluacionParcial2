@@ -1,0 +1,50 @@
+services:
+  db:
+    image: postgres:18.7-alpine
+    container_name: gestion_ventas_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NOMBRE}
+      POSTGRES_USER: ${DB_USUARIO}
+      POSTGRES_PASSWORD: ${DB_CLAVE}
+    ports:
+      - "5432:5432"
+    volumes:
+      - datos_postgres:/var/lib/postgresql
+      - ./database/ventas.sql:/docker-entrypoint-initdb.d/01-ventas.sql:ro
+      - ./database/datos_ejemplo.sql:/docker-entrypoint-initdb.d/02-datos-ejemplo.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USUARIO} -d ${DB_NOMBRE}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  web:
+    build: .
+    container_name: gestion_ventas_web
+    restart: unless-stopped
+    ports:
+      - "8000:80"
+    volumes:
+      - ./:/var/www/html
+    environment:
+      DB_HOST: db
+      DB_PUERTO: 5432
+      DB_NOMBRE: ${DB_NOMBRE}
+      DB_USUARIO: ${DB_USUARIO}
+      DB_CLAVE: ${DB_CLAVE}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  adminer:
+    image: adminer:4
+    container_name: gestion_ventas_adminer
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+
+volumes:
+  datos_postgres:

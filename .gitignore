@@ -1,0 +1,19 @@
+# Dependencias
+/vendor/
+/node_modules/
+
+# Configuración local
+.env
+config/config.local.php
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+
+# Archivos temporales y registros
+*.log
+*.tmp

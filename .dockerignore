@@ -1,0 +1,6 @@
+# Archivos que no se necesitan dentro de la imagen
+.git
+.gitignore
+.idea
+.vscode
+README.md
