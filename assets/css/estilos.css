@@ -295,8 +295,30 @@ h1 {
 /* Estado vacío */
 .vacio {
   padding: 32px;
+  background: var(--color-superficie);
+  border: 1px dashed var(--color-borde);
+  border-radius: var(--radio);
   color: var(--color-texto-suave);
   text-align: center;
+}
+
+/* Panel principal */
+h2 {
+  margin: 24px 0 10px;
+  font-size: 1.15rem;
+}
+
+.dos-columnas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 800px) {
+  .dos-columnas {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Pie de página */
